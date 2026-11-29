@@ -407,9 +407,19 @@ A：可以。使用 Clash Meta、Clash Classic 等免费内核版本，不存在
     </div>
 <h4>FAQ</h4>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Trojan-Go 与 Trojan 有什么区别？</h5></div>
+    <div class="panel-heading"><h5>Mellow 的 TUN 模式与系统全局代理有何区别？</h5></div>
     <div class="panel-body">
-        Trojan-Go 是 Trojan 的改进版，加入了多路复用、WebSocket 和 gRPC 支持。它兼容原版配置，同时在性能和连接灵活性上更优秀，适合多环境部署。<hr />    </div>
+        TUN 模式直接拦截 IP 层流量，不依赖应用代理设置，系统全局代理通常只影响支持 HTTP/HTTPS 的程序。TUN 更适合全局科学上网和游戏环境。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Netch 如何选择全局代理与规则代理模式？</h5></div>
+    <div class="panel-body">
+        全局代理适合所有流量走节点，如游戏和全局科学上网；规则代理仅针对指定应用、IP 或端口走节点，可优化带宽使用和访问效率，根据使用场景选择模式。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Hysteria2 使用哪种加密算法？</h5></div>
+    <div class="panel-body">
+        Hysteria2 默认使用 AEAD 加密算法（如 ChaCha20-Poly1305），并可结合 TLS 层加密保障安全性。其设计兼顾速度与抗干扰能力，适合高延迟跨境网络环境。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>VMess TLS 与 WebSocket 组合有哪些优势？</h5></div>
@@ -422,29 +432,14 @@ A：可以。使用 Clash Meta、Clash Classic 等免费内核版本，不存在
         Quantumult X 是一款功能极其强大的 iOS 网络代理应用，支持多种协议和脚本扩展。它可以通过规则分流、广告屏蔽、请求重写等方式优化网络体验。Quantumult X 常被技术用户用于高级自动化与自定义代理策略。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Netch 如何选择全局代理与规则代理模式？</h5></div>
+    <div class="panel-heading"><h5>Trojan-Go 与 Trojan 有什么区别？</h5></div>
     <div class="panel-body">
-        全局代理适合所有流量走节点，如游戏和全局科学上网；规则代理仅针对指定应用、IP 或端口走节点，可优化带宽使用和访问效率，根据使用场景选择模式。<hr />    </div>
+        Trojan-Go 是 Trojan 的改进版，加入了多路复用、WebSocket 和 gRPC 支持。它兼容原版配置，同时在性能和连接灵活性上更优秀，适合多环境部署。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Trojan 协议的安全性如何？</h5></div>
+    <div class="panel-heading"><h5>如何合理设置 Clash 的 proxy-group 实现自动切换？</h5></div>
     <div class="panel-body">
-        Trojan 使用与 HTTPS 类似的 TLS 加密通道，使其数据流难以与普通网页访问区分。它兼具隐蔽性与安全性，几乎无法被防火墙检测。Trojan 协议的主要优势在于稳定、安全、兼容性强，因此广受高级用户青睐。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>QuantumultX 的重写脚本可以实现哪些功能？</h5></div>
-    <div class="panel-body">
-        QuantumultX 支持 JavaScript 重写脚本，可修改请求头、响应内容、跳转 URL、广告屏蔽和定制化流量处理。结合策略组可实现个性化网络访问和优化，提高用户体验。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Mellow 的 TUN 模式与系统全局代理有何区别？</h5></div>
-    <div class="panel-body">
-        TUN 模式直接拦截 IP 层流量，不依赖应用代理设置，系统全局代理通常只影响支持 HTTP/HTTPS 的程序。TUN 更适合全局科学上网和游戏环境。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Hysteria2 使用哪种加密算法？</h5></div>
-    <div class="panel-body">
-        Hysteria2 默认使用 AEAD 加密算法（如 ChaCha20-Poly1305），并可结合 TLS 层加密保障安全性。其设计兼顾速度与抗干扰能力，适合高延迟跨境网络环境。<hr />    </div>
+        创建包含多个节点的策略组（如 `url-test` 或 `fallback`），设置合适的检测 URL 与检测频率，启用延迟优先或可用性优先策略。这样客户端会自动选择延迟最低或可用节点，提升稳定性。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>Potatso Lite 是否支持多节点手动管理？</h5></div>
@@ -452,9 +447,14 @@ A：可以。使用 Clash Meta、Clash Classic 等免费内核版本，不存在
         支持。用户可以手动输入节点参数或扫描二维码导入节点，并可进行修改或删除。虽然不支持订阅自动更新，但足够满足轻量用户对节点管理和分流的基本需求。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>如何合理设置 Clash 的 proxy-group 实现自动切换？</h5></div>
+    <div class="panel-heading"><h5>QuantumultX 的重写脚本可以实现哪些功能？</h5></div>
     <div class="panel-body">
-        创建包含多个节点的策略组（如 `url-test` 或 `fallback`），设置合适的检测 URL 与检测频率，启用延迟优先或可用性优先策略。这样客户端会自动选择延迟最低或可用节点，提升稳定性。    </div>
+        QuantumultX 支持 JavaScript 重写脚本，可修改请求头、响应内容、跳转 URL、广告屏蔽和定制化流量处理。结合策略组可实现个性化网络访问和优化，提高用户体验。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Trojan 协议的安全性如何？</h5></div>
+    <div class="panel-body">
+        Trojan 使用与 HTTPS 类似的 TLS 加密通道，使其数据流难以与普通网页访问区分。它兼具隐蔽性与安全性，几乎无法被防火墙检测。Trojan 协议的主要优势在于稳定、安全、兼容性强，因此广受高级用户青睐。    </div>
 </div>
 <div class="panel panel-default mt-5">
     <div class="panel-heading">
@@ -502,16 +502,16 @@ A：可以。使用 Clash Meta、Clash Classic 等免费内核版本，不存在
     </div>
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
-                        <li class="py-2"><a href="/free-nodes/2026-11-18-free-subscribe-node.htm" title="「11月18日」最高速度18.8M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月18日」最高速度18.8M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-31.htm" title="「10月31日」最高速度19M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月31日」最高速度19M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-10-free-subscribe-node.htm" title="「11月10日」最高速度22.7M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月10日」最高速度22.7M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-5.htm" title="「11月5日」最高速度21.6M/S，2025年Potatso Lite每天更新免费机场订阅分享">「11月5日」最高速度21.6M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-9.htm" title="「11月9日」最高速度18.6M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月9日」最高速度18.6M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-17.htm" title="「11月17日」最高速度19.3M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月17日」最高速度19.3M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-10-15.htm" title="「10月15日」最高速度22.3M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月15日」最高速度22.3M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-11.htm" title="「11月11日」最高速度18.9M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月11日」最高速度18.9M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-high-speed-nodes-2026-11-21.htm" title="「11月21日」最高速度20.7M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月21日」最高速度20.7M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-11.htm" title="「10月11日」最高速度23M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月11日」最高速度23M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-10-20-free-node-subscribe.htm" title="「10月20日」最高速度18.3M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月20日」最高速度18.3M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-11-27.htm" title="「11月27日」最高速度21.6M/S，2026年Potatso Lite每天更新免费机场订阅分享">「11月27日」最高速度21.6M/S，2026年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-10-26-node-share.htm" title="「10月26日」最高速度22M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月26日」最高速度22M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-10-27.htm" title="「10月27日」最高速度21.4M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月27日」最高速度21.4M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-4-free-subscribe-node.htm" title="「11月4日」最高速度18.8M/S，2025年Potatso Lite每天更新免费机场订阅分享">「11月4日」最高速度18.8M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
                         <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-21.htm" title="「10月21日」最高速度20.7M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月21日」最高速度20.7M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-24-free-subscribe-node.htm" title="「10月24日」最高速度20.5M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月24日」最高速度20.5M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-25.htm" title="「10月25日」最高速度20.2M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月25日」最高速度20.2M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-10-19.htm" title="「10月19日」最高速度20.9M/S，2025年Potatso Lite每天更新免费机场订阅分享">「10月19日」最高速度20.9M/S，2025年Potatso Lite每天更新免费机场订阅分享</a><hr /></li>
                     </ul>
     </div>
 </div>
@@ -523,7 +523,7 @@ A：可以。使用 Clash Meta、Clash Classic 等免费内核版本，不存在
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">20</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
+                <h4><span class="badge" style="float: right;">27</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
             </li>
                         <li class="py-2">
                 <h4><span class="badge" style="float: right;">21</span> <a href="/date/2026-10/" title="2026-10 归档">2026-10</a></h4>
