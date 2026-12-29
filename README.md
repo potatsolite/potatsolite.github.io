@@ -1,4 +1,4 @@
-# 「12月20日」最高速度21.6M/S，2026年Potatso Lite每天更新免费机场订阅分享  更新时间 2026-12-20 08:49:52
+# 「12月29日」最高速度20.6M/S，2026年Potatso Lite每天更新免费机场订阅分享  更新时间 2026-12-29 10:27:23
 所有免费clash节点都爬取自网络，请勿用于非法用途 。节点地址：<a href="https://potatsolite.github.io" target="_blank">点击跳转</a>
 
 ## clash使用教程：
@@ -9,23 +9,23 @@
 
 ### 免费Clash节点订阅链接
 
-- https://potatsolite.github.io/uploads/2026/12/0-20261220.yaml
-- https://potatsolite.github.io/uploads/2026/12/1-20261220.yaml
-- https://potatsolite.github.io/uploads/2026/12/2-20261220.yaml
-- https://potatsolite.github.io/uploads/2026/12/3-20261220.yaml
-- https://potatsolite.github.io/uploads/2026/12/4-20261220.yaml
+- https://potatsolite.github.io/uploads/2026/12/0-20261229.yaml
+- https://potatsolite.github.io/uploads/2026/12/1-20261229.yaml
+- https://potatsolite.github.io/uploads/2026/12/2-20261229.yaml
+- https://potatsolite.github.io/uploads/2026/12/3-20261229.yaml
+- https://potatsolite.github.io/uploads/2026/12/4-20261229.yaml
 
 ### 免费V2ray节点订阅链接
 
-- https://potatsolite.github.io/uploads/2026/12/0-20261220.txt
-- https://potatsolite.github.io/uploads/2026/12/1-20261220.txt
-- https://potatsolite.github.io/uploads/2026/12/2-20261220.txt
-- https://potatsolite.github.io/uploads/2026/12/3-20261220.txt
-- https://potatsolite.github.io/uploads/2026/12/4-20261220.txt
+- https://potatsolite.github.io/uploads/2026/12/0-20261229.txt
+- https://potatsolite.github.io/uploads/2026/12/1-20261229.txt
+- https://potatsolite.github.io/uploads/2026/12/2-20261229.txt
+- https://potatsolite.github.io/uploads/2026/12/3-20261229.txt
+- https://potatsolite.github.io/uploads/2026/12/4-20261229.txt
 
 ### 免费Sing-box节点订阅链接
 
-- https://potatsolite.github.io/uploads/2026/12/20261220.json
+- https://potatsolite.github.io/uploads/2026/12/20261229.json
 
 ## 更多Clash节点订阅 ：
 
